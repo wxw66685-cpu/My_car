@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مولّد أفكار قنوات يوتيوب</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #001f3f, #0074D9);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding-top: 60px;
+      direction: rtl;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    select, button {
+      padding: 12px;
+      width: 280px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px;
+    }
+
+    button {
+      background-color: #00aaff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0088cc;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      width: 70%;
+      margin: 30px auto;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 مولّد أفكار قنوات يوتيوب</h1>
+
+  <select id="field">
+    <option value="">اختر المجال</option>
+    <option value="gaming">الألعاب</option>
+    <option value="tech">التقنية</option>
+    <option value="cooking">الطبخ</option>
+    <option value="anime">الأنمي</option>
+    <option value="education">التعليم</option>
+  </select>
+
+  <select id="type">
+    <option value="">اختر نوع المحتوى</option>
+    <option value="shorts">مقاطع قصيرة</option>
+    <option value="tutorials">شروحات</option>
+    <option value="reviews">مراجعات</option>
+    <option value="vlogs">فلوقات</option>
+    <option value="challenges">تحديات</option>
+  </select>
+
+  <br>
+  <button onclick="generateIdea()">ولّد فكرة 🔥</button>
+
+  <div id="result"></div>
+
+  <script>
+    const names = {
+      gaming: ["GameZone", "ProPlay", "NoobToPro", "GamerX"],
+      tech: ["TechLab", "FutureByte", "TechWave", "DigitalMind"],
+      cooking: ["CookMaster", "FoodMagic", "ChefHome", "YummyLab"],
+      anime: ["OtakuWorld", "AnimeHub", "SenpaiTV", "NekoVibes"],
+      education: ["SmartMind", "EduPlus", "LearnFast", "BrainBoost"]
+    };
+
+    const ideas = {
+      shorts: ["مقطع قصير مضحك", "معلومة سريعة", "لقطة رهيبة", "ترند سريع"],
+      tutorials: ["شرح خطوة بخطوة", "دليل كامل", "طريقة احترافية", "شرح مبسط"],
+      reviews: ["مراجعة صادقة", "تقييموأ", "مقارنة قوية"],
+      vlogs: ["يوم كامل", "خلف الكواليس", "تجربة جديدة", "رحلة ممتعة"],
+      challenges: ["تحدي 24 ساعة", "تحدي مستحيل", "تحدي مع صديق", "تحدي بدون معدات"]
+    };
+
+    function generateIdea() {
+      let field = document.getElementById("field").value;
+      let type = document.getElementById("type").value;
+
+      if (!field || !type) {
+        alert("رجاءً اختر المجال ونوع المحتوى");
+        return;
+      }
+
+      let channelName = names[field][Math.floor(Math.random() * names[field].length)];
+      let videoIdea = ideas[type][Math.floor(Math.random() * ideas[type].length)];
+
+      document.getElementById("result").innerHTML = `
+        <div class="card">
+          <h2>💡 اسم قناة مقترح:</h2>
+          <p style="font-size:22px; font-weight:bold;">${channelName}</p>
+
+          <h2>🎥 فكرة فيديو أول:</h2>
+          <p style="font-size:20px;">${videoIdea}</p>
+
+          <h2>📝 وصف بسيط للقناة:</h2>
+          <p>قناة متخصصة في مجال <b>${document.getElementById("field").selectedOptions[0].text}</b> 
+          تقدم محتوى <b>${document.getElementById("type").selectedOptions[0].text}</b> 
+          بطريقة ممتعة ومفيدة.</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
